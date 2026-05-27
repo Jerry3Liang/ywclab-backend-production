@@ -1,6 +1,5 @@
 package com.jerryliang.ywclab.controller;
 
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.CheckCWaveFolderNameRequest;
 import com.jerryliang.ywclab.dto.CheckFolderNameRequest;
 import com.jerryliang.ywclab.utils.CommonMethods;
@@ -18,7 +17,6 @@ public class CommonController {
     @Value("${file.updateFileName.path}")
     private String finalNewFileNamePath;
 
-    @ActionLogs(action = "檢查資料夾是否存在")
     @PostMapping("/checkFolderName")
     public ResponseEntity<Boolean> checkFolderName(@RequestBody CheckFolderNameRequest checkFolderNameRequest) {
 
@@ -42,7 +40,6 @@ public class CommonController {
         return CommonMethods.checkFolderName(folderPath, checkFolderNameRequest.getInputCaseName());
     }
 
-    @ActionLogs(action = "檢查 C Wave 的資料夾是否存在")
     @PostMapping("/checkCWaveFolderName")
     public ResponseEntity<Boolean> checkCWaveFolderName(@RequestBody CheckCWaveFolderNameRequest checkCWaveFolderNameRequest) {
 

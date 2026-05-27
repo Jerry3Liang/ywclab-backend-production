@@ -2,7 +2,6 @@ package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.IncompleteDataException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.DownloadOCTFourLayerDataRequest;
 import com.jerryliang.ywclab.dto.OCTFourResponse;
 import com.jerryliang.ywclab.model.OCTFourLayerEntity;
@@ -32,7 +31,6 @@ public class OCTFourLayerController {
 
     InputStream inputFile;
 
-    @ActionLogs(action = "獲取 OCT Four Layer 最終計算 Data")
     @PostMapping("/excelDataToTable")
     public ResponseEntity<?> getOCTFourLayerFinalData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -117,7 +115,6 @@ public class OCTFourLayerController {
         return ResponseEntity.ok(OCTFourFinalDataList);
     }
 
-    @ActionLogs(action = "下載 OCT Four Layer data")
     @PostMapping("/downloadOCTFourLayerData")
     public ResponseEntity<byte[]> downloadFourLayerTableData(@RequestBody DownloadOCTFourLayerDataRequest downloadOCTFourLayerDataRequest){
         if(downloadOCTFourLayerDataRequest.getOctFourLayerDataMapSet() == null){

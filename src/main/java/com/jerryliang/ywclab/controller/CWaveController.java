@@ -3,7 +3,6 @@ package com.jerryliang.ywclab.controller;
 import com.jerryliang.ywclab.Exception.EvaluationLimitExceededException;
 import com.jerryliang.ywclab.Exception.GarbledCharactersException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.*;
 import com.jerryliang.ywclab.model.CWaveEntity;
 import com.jerryliang.ywclab.model.CWaveTableEntity;
@@ -40,7 +39,6 @@ public class CWaveController {
     @Value("${file.updateFileName.path}")
     private String finalNewFileNamePath;
 
-    @ActionLogs(action = "獲取 C Wave Table Data")
     @PostMapping("/excelDataToTable")
     public ResponseEntity<?> getCWaveTableAverageData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -178,7 +176,6 @@ public class CWaveController {
         return ResponseEntity.ok(CWaveRawDataList);
     }
 
-    @ActionLogs(action = "獲取 C Wave Raw Data")
     @PostMapping("/excelDataToLine")
     public ResponseEntity<?> getCWaveRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -269,7 +266,6 @@ public class CWaveController {
         return ResponseEntity.ok(cWaveEntityList);
     }
 
-    @ActionLogs(action = "獲取 AB Wave Raw Data")
     @PostMapping("/excelABDataToLine")
     public ResponseEntity<?> getABWaveRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -359,7 +355,6 @@ public class CWaveController {
         return ResponseEntity.ok(cWaveEntityList);
     }
 
-    @ActionLogs(action = "透過 C Wave Table Data 進行分組")
     @PostMapping("/groupingByTable")
     public ResponseEntity<?> groupingByCWaveTableAverageData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -491,16 +486,16 @@ public class CWaveController {
                 tableDataList.add(cWaveTableResponse);
 
                 //取得資料夾 URL
-                Path targetDir = Paths.get(finalNewFileNamePath);
+//                Path targetDir = Paths.get(finalNewFileNamePath);
 
                 //確保資料夾存在
-                if(!Files.exists(targetDir)){
-                    Files.createDirectories(targetDir);
-                }
+//                if(!Files.exists(targetDir)){
+//                    Files.createDirectories(targetDir);
+//                }
 
                 //複製檔案至資料夾
-                Path targetPath = targetDir.resolve(fileName);
-                Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+//                Path targetPath = targetDir.resolve(fileName);
+//                Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
 
                 workbook.close();
                 inputFile.close();
@@ -520,7 +515,6 @@ public class CWaveController {
         return ResponseEntity.ok(tableDataList);
     }
 
-    @ActionLogs(action = "下載 C Wave table data")
     @PostMapping("/downloadCWaveTableData")
     public ResponseEntity<byte[]> downloadCWaveTableData(@RequestBody DownloadCWaveTableDataRequest downloadCWaveTableDataRequest){
         if(downloadCWaveTableDataRequest.getCWaveTableDataMapSet() == null){
@@ -534,7 +528,6 @@ public class CWaveController {
         );
     }
 
-    @ActionLogs(action = "將 C Wave 檔案原名稱改為以分好組別名稱")
     @PostMapping("/reNameCWaveFile")
     public ResponseEntity<String> cWaveFileReName(@RequestBody ReNameCWaveDataFileRequest reNameCWaveDataFileRequest){
         if(reNameCWaveDataFileRequest.getCWaveNewAndOldFileNameMapSet() == null){

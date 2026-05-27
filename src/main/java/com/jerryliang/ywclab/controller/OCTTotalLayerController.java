@@ -1,7 +1,6 @@
 package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.DownloadOCTTotalLayerDataRequest;
 import com.jerryliang.ywclab.dto.OCTTotalResponse;
 import com.jerryliang.ywclab.service.OCTTotalLayerService;
@@ -28,7 +27,6 @@ public class OCTTotalLayerController {
     //搭配 Lombok 的 @RequiredArgsConstructor 實作 Constructor Injection，不使用 @Autowired
     private final OCTTotalLayerService octTotalLayerService;
 
-    @ActionLogs(action = "獲取 OCT Total Layer 最終計算 Data")
     @PostMapping("/excelDataToTable")
     public ResponseEntity<?> getOCTTotalLayerFinalData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -97,7 +95,6 @@ public class OCTTotalLayerController {
         return ResponseEntity.ok(OCTTotalFinalDataList);
     }
 
-    @ActionLogs(action = "下載 OCT Total Layer data")
     @PostMapping("/downloadOCTTotalLayerData")
     public ResponseEntity<byte[]> downloadFourLayerTableData(@RequestBody DownloadOCTTotalLayerDataRequest downloadOCTTotalLayerDataRequest){
         if(downloadOCTTotalLayerDataRequest.getOctTotalLayerDataMapSet() == null){

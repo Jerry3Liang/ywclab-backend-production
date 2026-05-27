@@ -2,7 +2,6 @@ package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.EvaluationLimitExceededException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.DownloadOPsDataRequest;
 import com.jerryliang.ywclab.dto.OPsAnalyzeRequest;
 import com.jerryliang.ywclab.dto.OPsAnalyzeResponse;
@@ -33,7 +32,6 @@ public class OPsController {
     //搭配 Lombok 的 @RequiredArgsConstructor 實作 Constructor Injection，不使用 @Autowired
     private final OPsService oPsService;
 
-    @ActionLogs(action = "獲取 OPs Raw Data")
     @PostMapping("/excelDataToLine")
     public ResponseEntity<?> getOPsRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -114,7 +112,6 @@ public class OPsController {
         return ResponseEntity.ok(oPsEntityList);
     }
 
-    @ActionLogs(action = "執行所選最低點的方法")
     @PostMapping("/analyzeOPs")
     public ResponseEntity<?> analyzeOPs(@RequestBody List<OPsAnalyzeRequest> oPsAnalyzeRequestList){
         if(oPsAnalyzeRequestList.isEmpty()){
@@ -180,7 +177,6 @@ public class OPsController {
         return ResponseEntity.ok(responseList);
     }
 
-    @ActionLogs(action = "下載 OPs table data")
     @PostMapping("/downloadOPsData")
     public ResponseEntity<byte[]> downloadOPsData(@RequestBody DownloadOPsDataRequest downloadOPsDataRequest){
         if(downloadOPsDataRequest.getOpsDataMapSet() == null){

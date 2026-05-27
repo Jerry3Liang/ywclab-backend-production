@@ -1,32 +1,7 @@
 package com.jerryliang.ywclab.controller;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
-import com.jerryliang.ywclab.dto.ReNameExpFileNameExceptCWaveRequest;
-import com.jerryliang.ywclab.service.UpdateFileNameService;
-import com.jerryliang.ywclab.utils.ReNameUtil;
 import lombok.RequiredArgsConstructor;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.ss.usermodel.Workbook;
-import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 @CrossOrigin
 @RequiredArgsConstructor
@@ -41,7 +16,6 @@ public class UpdateFileNameController {
 //    @Value("${file.updateFileName.path}")
 //    private String finalNewFileNamePath;
 //
-//    @ActionLogs(action = "根據 Mapping Excel 修改對應的檔名")
 //    @PostMapping(value = "/reFileNameExceptCWave", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 //    public ResponseEntity<?> updateFileNameByMappingExcel(@ModelAttribute ReNameExpFileNameExceptCWaveRequest reNameExpFileNameExceptCWaveRequest) throws IllegalArgumentException {
 //

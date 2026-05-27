@@ -2,7 +2,6 @@ package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.EvaluationLimitExceededException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.VEPResponse;
 import com.jerryliang.ywclab.model.VEPEntity;
 import com.jerryliang.ywclab.service.VEPService;
@@ -28,7 +27,6 @@ public class VEPController {
     //搭配 Lombok 的 @RequiredArgsConstructor 實作 Constructor Injection，不使用 @Autowired
     private final VEPService vepService;
 
-    @ActionLogs(action = "獲取 VEP Table Data")
     @PostMapping("/excelDataToTable")
     public ResponseEntity<?> getVEPTableAverageData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -92,7 +90,6 @@ public class VEPController {
         return ResponseEntity.ok(VEPRawDataList);
     }
 
-    @ActionLogs(action = "獲取 VEP Wave Raw Data")
     @PostMapping("/excelDataToLine")
     public ResponseEntity<?> getVEPRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){

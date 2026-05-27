@@ -2,7 +2,6 @@ package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.EvaluationLimitExceededException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.model.PLREntity;
 import com.jerryliang.ywclab.service.PLRService;
 import com.jerryliang.ywclab.utils.CommonMethods;
@@ -27,7 +26,6 @@ public class PLRController {
     //搭配 Lombok 的 @RequiredArgsConstructor 實作 Constructor Injection，不使用 @Autowired
     private final PLRService plrService;
 
-    @ActionLogs(action = "獲取 PLR Raw Data")
     @PostMapping("/excelDataToLine")
     public ResponseEntity<?> getPLRRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){

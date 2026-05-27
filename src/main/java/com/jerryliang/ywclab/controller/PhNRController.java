@@ -2,7 +2,6 @@ package com.jerryliang.ywclab.controller;
 
 import com.jerryliang.ywclab.Exception.EvaluationLimitExceededException;
 import com.jerryliang.ywclab.Exception.InvalidFileNameException;
-import com.jerryliang.ywclab.annotation.ActionLogs;
 import com.jerryliang.ywclab.dto.PhNRResponse;
 import com.jerryliang.ywclab.model.PhNREntity;
 import com.jerryliang.ywclab.service.PhNRService;
@@ -28,7 +27,6 @@ public class PhNRController {
     //搭配 Lombok 的 @RequiredArgsConstructor 實作 Constructor Injection，不使用 @Autowired
     private final PhNRService phNRService;
 
-    @ActionLogs(action = "獲取 PhNR Table Data")
     @PostMapping("/excelDataToTable")
     public ResponseEntity<?> getPhNRTableAverageData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
@@ -92,7 +90,6 @@ public class PhNRController {
         return ResponseEntity.ok(phNRRawDataList);
     }
 
-    @ActionLogs(action = "獲取 PhNR Wave Raw Data")
     @PostMapping("/excelDataToLine")
     public ResponseEntity<?> getPhNRRawData(@RequestBody MultipartFile[] files) throws IllegalArgumentException {
         if(files == null){
